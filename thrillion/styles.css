@@ -1069,6 +1069,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .prompt-card { background-color: #fbfaf5; }
 
 /* compact hero label so the painting shows */
-.hero.cert .hero-text { max-width: 86%; margin-left: auto; margin-right: auto; padding: 10px 14px 12px !important; background: rgba(250, 247, 238, .62) !important; }
-.hero.cert .hero-text .hero-hint, .hero.cert .hero-text #hero-hint { display: none; }
-.hero.cert .hero-title { font-size: clamp(24px, 7vw, 30px) !important; }
+/* compact hero label (matches Merrillion) */
+#menu .hero.cert .hero-text { display: block; width: auto; max-width: min(86%, 340px); margin: 12px auto 96px; padding: 10px 14px 11px !important; }
+#menu .hero.cert .cert-no { display: none; }
+#menu .hero.cert .hero-title { font-size: clamp(24px, 7vw, 30px) !important; margin: 6px 0 4px; }
+#menu .hero.cert .hero-sub { font-size: 13px; margin: 0; }
+#menu .hero.cert .fv-hint { font-size: 12.5px; margin: 6px 0 0; line-height: 1.35; }
