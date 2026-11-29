@@ -994,3 +994,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* More games: painted art icons instead of line icons */
 .mg-card .mg-art { overflow: hidden; padding: 0; background: #fff; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
 .mg-card .mg-art img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transform: scale(1.35); }
+
+/* icon art: no zoom */
+.mg-card .mg-art img, .mgp .mgp-art img { transform: none; }

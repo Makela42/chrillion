@@ -1107,3 +1107,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 #game .answer-msg:not(:empty) { color: #9b1c1c; font-weight: 600; background: rgba(252, 251, 245, .9); padding: 4px 12px; box-shadow: 0 2px 6px rgba(20,33,61,.15); }
 .timer-fill { background: linear-gradient(rgba(130,225,160,.38), rgba(130,225,160,.38)), #2f7d4f url("tx-green.jpg") center / 260px auto; }
 .timer.urgent .timer-fill { background: linear-gradient(rgba(255,140,110,.3), rgba(255,140,110,.3)), #c4533a url("tx-coral.jpg") center / 260px auto; }
+
+/* icon art: no zoom */
+.mg-card .mg-art img, .mgp .mgp-art img { transform: none; }
