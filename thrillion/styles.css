@@ -1091,3 +1091,19 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .ticker.sb .sb-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: sbPulse 1.2s ease-in-out infinite; }
 @keyframes sbPulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .ticker.sb .sb-live::before { animation: none; } }
+
+/* painted timer bar */
+.timer { background: #efeee6 url("tx-chalk.jpg") center / cover; box-shadow: inset 0 2px 3px rgba(20,33,61,.25); }
+.timer-fill { background: #2f7d4f url("tx-green.jpg") center / 260px auto; box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -2px 0 rgba(0,0,0,.18); }
+.timer.urgent .timer-fill { background: #c4533a url("tx-coral.jpg") center / 260px auto; }
+
+/* centre the "not on the list" message */
+#game .answer-msg { margin-left: auto; margin-right: auto; text-align: center; }
+#game .answer-msg:empty { background: none; }
+
+/* More games: painted art icons instead of line icons */
+.mg-card .mg-art { overflow: hidden; padding: 0; background: #fff; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+.mg-card .mg-art img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transform: scale(1.35); }
+#game .answer-msg:not(:empty) { color: #9b1c1c; font-weight: 600; background: rgba(252, 251, 245, .9); padding: 4px 12px; box-shadow: 0 2px 6px rgba(20,33,61,.15); }
+.timer-fill { background: linear-gradient(rgba(130,225,160,.38), rgba(130,225,160,.38)), #2f7d4f url("tx-green.jpg") center / 260px auto; }
+.timer.urgent .timer-fill { background: linear-gradient(rgba(255,140,110,.3), rgba(255,140,110,.3)), #c4533a url("tx-coral.jpg") center / 260px auto; }

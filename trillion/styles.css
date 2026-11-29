@@ -990,3 +990,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 
 .mg-thr { color: #ffb08a; background: linear-gradient(135deg, #14213d, #1f3560); border: 2px solid #ff6b3d; } .more-games a.mg-card.mg-thr { color: #ffb08a; } .more-games .mg-thr p { color: #e8eefc; } .more-games .mg-thr b { color: #fff; }
 .mg-thr .mg-play span { color: #14213d; }
+
+/* More games: painted art icons instead of line icons */
+.mg-card .mg-art { overflow: hidden; padding: 0; background: #fff; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+.mg-card .mg-art img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transform: scale(1.35); }

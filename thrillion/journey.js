@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const MAX = 700, N = 7, CELL = 40, VW = N * CELL, VH = 58;
-  const INK = "#14213d", ENAMEL = "#fbfaf5", PLAQUE = "#c9d3dc", SLIME = "#9aa6b5", TEAL = "#2f7d4f", BLUE = "#2b6fb0", GOLD = "#e0a92b";
+  const INK = "#14213d", ENAMEL = "url(#jtx-coral)", PLAQUE = "url(#jtx-navy)", SLIME = "#9aa6b5", TEAL = "#2f7d4f", BLUE = "#2b6fb0", GOLD = "#e0a92b";
   const MILESTONES = [
     { points: 50, name: "Rookie of the Day", label: "Rookie of the Day", sprite: "tooth" },
     { points: 150, name: "Starter", label: "Starter", sprite: "tooth" },
@@ -16,6 +16,7 @@
 .journey .j-svg{display:block;width:100%;height:auto;overflow:visible}
 .journey .j-spark{opacity:0;transform-box:fill-box;transform-origin:center}
 .journey .j-t.on .j-spark{opacity:0}
+.journey .j-t:not(.on) .j-shape{opacity:.5}
 .journey .j-t.pop .j-spark{animation:j-spark .9s ease-out}
 .journey .j-t.pop .j-body{transform-box:fill-box;transform-origin:50% 100%;animation:j-bounce .6s cubic-bezier(.3,1.6,.5,1)}
 .journey .j-row{display:flex;justify-content:space-between;margin-top:2px;font:600 12px/14px var(--font-mono,ui-monospace,monospace);letter-spacing:.02em}
@@ -45,8 +46,9 @@
   function toothSvg(i) {
     const cx = (i + 0.5) * CELL;
     return `<g class="j-t" data-i="${i}" transform="translate(${cx} 0)"><g class="j-body">` +
-      `<path class="j-shape" d="${TOOTH}" fill="${PLAQUE}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
-      `<g class="j-plaque" fill="${SLIME}" stroke="${INK}" stroke-width="1.2"><path d="M-8 26H8M-10 33H10" stroke="${INK}" fill="none"/></g></g>` +
+      `<path class="j-shape" d="${TOOTH}" fill="${PLAQUE}" stroke="rgba(20,33,61,.55)" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M-5 17 L-9 38" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round" fill="none"/>` +
+      `<g class="j-plaque"><path d="M-8 26H8M-10 33H10" stroke="rgba(20,33,61,.35)" stroke-width="2" stroke-linecap="round" fill="none"/></g></g>` +
       `<path class="j-spark" d="M0 12 Q0 22 10 22 Q0 22 0 32 Q0 22 -10 22 Q0 22 0 12Z" fill="${GOLD}" stroke="${INK}" stroke-width="1" transform="translate(0 -4)"/></g>`;
   }
 
@@ -101,8 +103,8 @@
     el.setAttribute("aria-label", "Match progress");
     el.setAttribute("aria-valuemin", "0");
     el.setAttribute("aria-valuemax", String(MAX));
-    let svg = `<svg class="j-svg" viewBox="-22 0 ${VW + 54} ${VH}" aria-hidden="true">` +
-      `<path d="M-2 52 H${VW + 2}" stroke="#2f7d4f" stroke-width="8" stroke-linecap="round"/><path d="M-2 56.5 H${VW + 2}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+    let svg = `<svg class="j-svg" viewBox="-22 0 ${VW + 54} ${VH}" aria-hidden="true"><defs><pattern id="jtx-coral" patternUnits="userSpaceOnUse" width="90" height="90"><image href="tx-coral.jpg" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern><pattern id="jtx-chalk" patternUnits="userSpaceOnUse" width="90" height="90"><image href="tx-chalk.jpg" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern><pattern id="jtx-navy" patternUnits="userSpaceOnUse" width="90" height="90"><image href="tx-navy.jpg" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern><pattern id="jtx-green" patternUnits="userSpaceOnUse" width="90" height="90"><image href="tx-green.jpg" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern></defs>` +
+      `<path d="M-2 54 H${VW + 2}" stroke="rgba(20,33,61,.25)" stroke-width="9" stroke-linecap="round"/><path d="M-2 52 Q${VW * .3} 50 ${VW * .55} 52.5 T${VW + 2} 52" stroke="url(#jtx-green)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M4 49.5 Q${VW * .4} 48.5 ${VW - 4} 50" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round" fill="none"/>`;
     for (let i = 0; i < N; i++) svg += toothSvg(i);
     svg += `<g class="j-brush" transform="translate(0 0)"><g transform="translate(0 2)"><circle cx="0" cy="-2" r="11" fill="${ENAMEL}" stroke="${INK}" stroke-width="2"/>` +
       `<path d="M0 -8 L5 -4 L3 2 L-3 2 L-5 -4Z" fill="${INK}"/><path d="M-9 8 Q0 12 9 8" fill="none" stroke="${GOLD}" stroke-width="2" stroke-linecap="round"/></g></g></svg>`;

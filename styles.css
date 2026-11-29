@@ -1379,3 +1379,7 @@ body:has(#menu:not([hidden])) #menu .live-line { color: #2a3550; }
 .mgp-thr .mgp-txt b { font-family: system-ui, sans-serif; font-weight: 800; font-size: 27px; letter-spacing: -.01em; color: #fff; }
 .mgp-thr .mgp-pitch { color: #e8eefc; }
 .mgp-thr .mgp-go { background: #ff6b3d; color: #14213d; box-shadow: 0 3px 0 #0b1226; }
+
+/* More games: painted art icons */
+.mgp .mgp-art { display: block; overflow: hidden; border-radius: 50%; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 3px 8px rgba(0,0,0,.3); background: #fff; }
+.mgp .mgp-art img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); }
