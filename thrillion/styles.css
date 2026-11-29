@@ -1075,3 +1075,19 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 #menu .hero.cert .hero-title { font-size: clamp(24px, 7vw, 30px) !important; margin: 6px 0 4px; }
 #menu .hero.cert .hero-sub { font-size: 13px; margin: 0; }
 #menu .hero.cert .fv-hint { font-size: 12.5px; margin: 6px 0 0; line-height: 1.35; }
+/* ---------- stadium LED scoreboard strip (Thrillion's own, not Trillion's stock tape) ---------- */
+.ticker.sb { height: 32px; background: #0b0d0c; border-top: 2px solid #2b2f2c; border-bottom: 3px solid #1b5e3a; box-shadow: inset 0 -1px 0 #000; }
+.ticker.sb::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background-image: radial-gradient(rgba(0,0,0,.55) 30%, transparent 32%); background-size: 3px 3px; }
+.ticker.sb .ticker-track { animation-duration: 60s; align-items: center; }
+.ticker.sb .tk { font: 700 12px/32px var(--font-mono); letter-spacing: .12em; color: #ffb53b; border: 0; padding: 0 6px;
+  text-shadow: 0 0 6px rgba(255,160,40,.75), 0 0 1px #ffd27a; display: inline-flex; align-items: center; gap: 6px; }
+.ticker.sb .sb-num { font-style: normal; color: #ffe9a8; background: #1a1206; border: 1px solid #4a3410; border-radius: 3px;
+  padding: 0 6px; line-height: 20px; min-width: 26px; text-align: center; text-shadow: 0 0 7px rgba(255,200,80,.9); }
+.ticker.sb .sb-dash { color: #ffb53b; }
+.ticker.sb .sb-sep { width: 7px; height: 7px; margin: 0 14px; border-radius: 50%; background: #e8f5ec; box-shadow: 0 0 5px rgba(232,245,236,.7); flex: none; }
+.ticker.sb .sb-live { position: relative; z-index: 3; flex: none; height: 100%; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 10px 0 9px; background: #b3261e; color: #fff; font: 800 11px/1 var(--font-mono); letter-spacing: .14em; box-shadow: 4px 0 8px rgba(0,0,0,.6); }
+.ticker.sb .sb-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: sbPulse 1.2s ease-in-out infinite; }
+@keyframes sbPulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .ticker.sb .sb-live::before { animation: none; } }

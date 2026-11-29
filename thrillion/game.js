@@ -1526,15 +1526,19 @@
     if (window.Title) window.Title.start();   // (hero is a painted image; Title is a no-op)
   }
 
-  // ---------- ticker tape (tier stats + fun fake tickers) ----------
+  // ---------- stadium scoreboard strip ----------
   function buildTicker() {
     const items = [
-      ["ONE IN A THRILLION", "▲100"], ["MVP", "▲85"], ["ALL-STAR", "▲60"], ["STARTER", "▲30"], ["OWN GOAL", "▼15"], ["ROOKIE", "▼10"],
-      ["KICK-OFF", "▲7 PROMPTS"], ["OFFSIDE", "▼"], ["LATE WINNER", "▲"], ["VAR CHECK", "▼"], ["32 MEDALS", "▲"], ["NEXT UP", "▲YOU"],
+      ["HOME: YOU", "100", "AWAY: THE OBVIOUS", "10"],
+      ["ONE IN A THRILLION", "100"], ["MVP", "85"], ["ALL-STAR", "60"], ["STARTER", "30"], ["BENCHWARMER", "15"], ["ROOKIE", "10"],
+      ["SHOT CLOCK", ":25"], ["PERIOD", "1/7"], ["OWN GOAL", "15"], ["FULL TIME", "00:00"], ["NEW MATCH", "DAILY"],
     ];
-    const html = items.map(([s, c]) => `<span class="tk"><b>${esc(s)}</b> <i class="${c.indexOf("▲") === 0 ? "up" : "down"}">${esc(c)}</i></span>`).join("");
+    const box = (n) => `<em class="sb-num">${esc(n)}</em>`;
+    const html = items.map((it) => it.length === 4
+      ? `<span class="tk">${esc(it[0])} ${box(it[1])}<span class="sb-dash">-</span>${box(it[3])} ${esc(it[2])}</span>`
+      : `<span class="tk">${esc(it[0])} ${box(it[1])}</span>`).join('<span class="sb-sep" aria-hidden="true"></span>');
     const track = $("#ticker-track");
-    if (track) track.innerHTML = html + html + html + html;
+    if (track) track.innerHTML = html + '<span class="sb-sep"></span>' + html + '<span class="sb-sep"></span>' + html + '<span class="sb-sep"></span>' + html;
   }
 
   function init() {
