@@ -1284,3 +1284,9 @@ body:has(#menu:not([hidden])) .live-line { color: #ffe9c0; }
 
 /* sky band for the Santa sleigh */
 #menu .hero-text { padding-top: 96px !important; }
+
+/* impasto paint texture under the prompt card, tinted so the dark text stays readable */
+.prompt-card {
+  background-image: linear-gradient(rgba(251, 248, 242, 0.80), rgba(251, 248, 242, 0.80)), url("paint-tile.jpg");
+  background-size: auto, 280px 280px;
+}

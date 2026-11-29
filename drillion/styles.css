@@ -997,3 +997,7 @@ dialog { max-width: calc(100vw - 24px); }
 
 /* keep hero text readable over lighter scrim */
 .hero.cert .hero-text * { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 14px rgba(0,0,0,.35); }
+
+/* impasto dental-chair illustration replaces the canvas cartoon on the home hero */
+.hero-stage { background: #bdeed9 url("drillion-chair.jpg") center / cover no-repeat; }
+.hero-scene { opacity: 0; }
