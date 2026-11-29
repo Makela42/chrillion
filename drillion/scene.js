@@ -28,7 +28,7 @@
     if (!BGI.complete || !BGI.naturalWidth) return false;
     const k = Math.max(W / BGI.naturalWidth, H / BGI.naturalHeight), w = BGI.naturalWidth * k, h = BGI.naturalHeight * k;
     ctx.drawImage(BGI, (W - w) / 2, (H - h) / 2, w, h);
-    ctx.fillStyle = "rgba(223,243,234,.6)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(223,243,234,.1)"; ctx.fillRect(0, 0, W, H);
     return true;
   }
 

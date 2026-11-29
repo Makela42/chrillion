@@ -1001,3 +1001,54 @@ dialog { max-width: calc(100vw - 24px); }
 /* impasto dental-chair illustration replaces the canvas cartoon on the home hero */
 .hero-stage { background: #bdeed9 url("drillion-chair.jpg") center / cover no-repeat; }
 .hero-scene { opacity: 0; }
+
+/* =====================================================================
+   PAINTED WORLD PASS: impasto texture everywhere (hero, tiles, buttons, page, results, sheet)
+   ===================================================================== */
+html { background: #bfe8d9; }
+body { background: transparent !important; }
+#bg-scene { display: none !important; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(255, 255, 255, .22), rgba(220, 245, 236, .30)), url("page-bg.jpg") center / cover no-repeat, #bfe8d9; }
+
+/* hero: painting dominant, living (slow drift + light sweep), text on a frosted cream panel */
+.hero.cert { background-image: none; background-color: #1d6e72; isolation: isolate; }
+.hero.cert::before { content: ""; position: absolute; inset: -8%; z-index: -2; background: url("drillion-hero.jpg") center / cover no-repeat; animation: paintDrift 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes paintDrift { from { transform: scale(1.02) translate3d(-1.8%, 1%, 0); } to { transform: scale(1.12) translate3d(1.8%, -1.6%, 0); } }
+.hero.cert::after { z-index: 1; background: linear-gradient(105deg, transparent 38%, rgba(255, 252, 230, .6) 50%, transparent 62%); animation-duration: 8s; }
+@media (prefers-reduced-motion: reduce) { .hero.cert::before { animation: none; } }
+.hero.cert .hero-text { margin: 12px 12px 92px; padding: 14px 16px 16px; border-radius: 16px; background: rgba(252, 251, 245, .76); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 6px 18px rgba(8, 44, 50, .3); }
+.hero.cert .hero-title, .hero.cert .hero-sub, .hero.cert .cert-no, .hero.cert .fv-hint { color: var(--ink); }
+.hero.cert .hero-sub, .hero.cert .fv-hint { color: #24484c; }
+.hero.cert .eyebrow { color: #0b6b5a; }
+.hero.cert .hero-title::after { border-color: var(--ink); }
+.hero.cert .fv-link { color: #a92b1f; }
+.hero.cert .hero-text * { text-shadow: none; }
+.hero.cert .stamp { top: auto; bottom: -72px; right: 10px; background: rgba(252, 251, 245, .9); mix-blend-mode: normal; opacity: 1; }
+
+/* painted tiles and buttons */
+.tile-daily { background: linear-gradient(rgba(10, 110, 100, .28), rgba(10, 110, 100, .28)), url("tx-teal-d.jpg") center / cover; }
+.tile-daily small { color: #fff; }
+.tile-online { background: linear-gradient(rgba(247, 211, 107, .66), rgba(247, 211, 107, .66)), url("tx-mint.jpg") center / cover; }
+#btn-unlimited { background: linear-gradient(rgba(255, 255, 255, .42), rgba(255, 255, 255, .42)), url("tx-white.jpg") center / cover; }
+#btn-archive { background: linear-gradient(rgba(214, 245, 232, .38), rgba(214, 245, 232, .38)), url("tx-mint.jpg") center / cover; }
+#btn-stats { background: linear-gradient(rgba(214, 245, 232, .38), rgba(214, 245, 232, .38)), url("tx-mint.jpg") 20% 80% / 150% auto; }
+#btn-how { background: linear-gradient(rgba(190, 52, 34, .26), rgba(190, 52, 34, .26)), url("tx-coral-d.jpg") center / cover; color: #fff; }
+#btn-how .tile-text small { color: #fff; opacity: .95; }
+#btn-how .tile-text, .tile-daily .tile-text { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+.btn-primary { background: linear-gradient(rgba(190, 52, 34, .26), rgba(190, 52, 34, .26)), url("tx-coral-d.jpg") center / cover; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.btn-secondary { background: linear-gradient(rgba(10, 110, 100, .28), rgba(10, 110, 100, .28)), url("tx-teal-d.jpg") center / cover; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.stile { background: linear-gradient(rgba(252, 251, 245, .62), rgba(252, 251, 245, .62)), url("tx-white.jpg") center / cover; }
+.upsell, .supporter-card { background: linear-gradient(rgba(247, 211, 107, .66), rgba(247, 211, 107, .66)), url("tx-mint.jpg") center / cover; }
+
+/* prompt card: white strokes show, text on a soft inner panel */
+.prompt-card { background-image: linear-gradient(rgba(251, 250, 245, .50), rgba(251, 250, 245, .50)), url("drillion-tile.jpg"); }
+.prompt-text { display: block; width: fit-content; max-width: 100%; padding: 6px 12px; margin-left: -6px; border-radius: 10px; background: rgba(252, 251, 245, .7); }
+
+/* results + sheet: painted headers fading into the page */
+#summary { position: relative; isolation: isolate; }
+#summary::before { content: ""; position: absolute; left: -16px; right: -16px; top: -12px; height: 440px; z-index: -1; background: linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .40)), url("tx-mint.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.sheet-panel { position: relative; isolation: isolate; }
+.sheet-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 280px; z-index: -1; background: linear-gradient(rgba(255, 255, 255, .30), rgba(255, 255, 255, .38)), url("tx-teal.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+.mkt-status, .next-daily, .career, .site-foot { background: rgba(252, 251, 245, .78); border-radius: 999px; }
+.site-foot { border-radius: 16px; }
+.timer-label, .answer-msg, .sum-tomorrow { background: rgba(252, 251, 245, .72); border-radius: 999px; padding-left: 10px; padding-right: 10px; width: fit-content; margin-left: auto; }

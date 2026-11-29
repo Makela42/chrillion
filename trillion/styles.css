@@ -934,3 +934,52 @@ dialog { max-width: calc(100vw - 24px); }
 
 /* keep hero text readable over lighter scrim */
 .hero.cert .hero-text * { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 14px rgba(0,0,0,.35); }
+
+/* =====================================================================
+   PAINTED WORLD PASS: impasto texture everywhere (hero, tiles, buttons, page, results, sheet)
+   ===================================================================== */
+html { background: #06201a; }
+body { background: transparent !important; }
+#bg-scene { display: none !important; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(3, 22, 16, .22), rgba(3, 22, 16, .34)), url("page-bg.jpg") center / cover no-repeat, #06201a; }
+
+/* hero: painting dominant, living (slow drift + light sweep), text on a frosted cream panel */
+.hero.cert { background-image: none; background-color: #14382a; isolation: isolate; }
+.hero.cert::before { content: ""; position: absolute; inset: -8%; z-index: -2; background: url("trillion-hero.jpg") center / cover no-repeat; animation: paintDrift 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes paintDrift { from { transform: scale(1.02) translate3d(-1.8%, 1%, 0); } to { transform: scale(1.12) translate3d(1.8%, -1.6%, 0); } }
+.hero.cert::after { z-index: 1; background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 214, .6) 50%, transparent 62%); animation-duration: 8s; }
+@media (prefers-reduced-motion: reduce) { .hero.cert::before { animation: none; } }
+.hero.cert .hero-text { margin: 12px 12px 92px; padding: 14px 16px 16px; border-radius: 10px; background: rgba(247, 240, 218, .76); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); border: 1px solid rgba(20, 112, 74, .35); }
+.hero.cert .hero-title, .hero.cert .hero-sub, .hero.cert .cert-no, .hero.cert .fv-hint { color: var(--ink); }
+.hero.cert .hero-sub, .hero.cert .fv-hint { color: #2c3b33; }
+.hero.cert .eyebrow { color: #8a1c24; }
+.hero.cert .hero-title::after { border-color: var(--green-deep); }
+.hero.cert .fv-link { color: #8a1c24; }
+.hero.cert .hero-text * { text-shadow: none; }
+
+/* painted tiles and buttons */
+.tile-daily { background: linear-gradient(rgba(10, 92, 56, .28), rgba(10, 92, 56, .28)), url("tx-green-d.jpg") center / cover; }
+.tile-online { background: linear-gradient(rgba(246, 213, 120, .40), rgba(246, 213, 120, .40)), url("tx-gold.jpg") center / cover; }
+#btn-unlimited { background: linear-gradient(rgba(224, 236, 214, .30), rgba(224, 236, 214, .30)), url("tx-sage.jpg") center / cover; }
+#btn-archive { background: linear-gradient(rgba(245, 236, 211, .50), rgba(245, 236, 211, .50)), url("tx-cream.jpg") center / cover; }
+#btn-stats { background: linear-gradient(rgba(246, 213, 120, .46), rgba(246, 213, 120, .46)), url("tx-gold.jpg") 30% 70% / 150% auto; }
+#btn-how { background: linear-gradient(rgba(224, 236, 214, .30), rgba(224, 236, 214, .30)), url("tx-sage.jpg") 80% 20% / 150% auto; }
+.btn-primary { background: linear-gradient(rgba(246, 213, 120, .40), rgba(246, 213, 120, .40)), url("tx-gold.jpg") center / cover; }
+.btn-secondary { background: linear-gradient(rgba(10, 92, 56, .28), rgba(10, 92, 56, .28)), url("tx-green-d.jpg") center / cover; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.pill-gold { background: linear-gradient(rgba(246, 213, 120, .4), rgba(246, 213, 120, .4)), url("tx-gold.jpg") center / cover; }
+.tile-daily .tile-text { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+.stile { background: linear-gradient(rgba(245, 236, 211, .62), rgba(245, 236, 211, .62)), url("tx-cream.jpg") center / cover; }
+.upsell, .supporter-card:not(.is-supporter) { background: linear-gradient(rgba(246, 213, 120, .42), rgba(246, 213, 120, .42)), url("tx-gold.jpg") center / cover; }
+
+/* prompt card: white strokes show, text on a soft inner panel */
+.prompt-card { background-image: linear-gradient(rgba(245, 236, 211, .50), rgba(245, 236, 211, .50)), url("trillion-tile.jpg"); }
+.prompt-text { display: block; width: fit-content; max-width: 100%; padding: 6px 12px; margin-left: -6px; border-radius: 6px; background: rgba(247, 240, 218, .66); }
+
+/* results + sheet: painted headers fading into the page */
+#summary { position: relative; isolation: isolate; }
+#summary::before { content: ""; position: absolute; left: -16px; right: -16px; top: -12px; height: 440px; z-index: -1; background: linear-gradient(rgba(4, 28, 20, .40), rgba(4, 28, 20, .50)), url("tx-green-d.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.sheet-panel { position: relative; isolation: isolate; }
+.sheet-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; z-index: -1; background: linear-gradient(rgba(4, 28, 20, .38), rgba(4, 28, 20, .5)), url("tx-gold.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+.sum-total, .sum-rating, .sum-brand, .sum-max, .sum-miles, .sum-journey, .sum-tomorrow, .answer-msg, .timer-label { text-shadow: 0 1px 4px rgba(0, 0, 0, .75); }
+.mkt-status, .next-daily { background: rgba(3, 22, 16, .6); border-radius: 999px; }
+.hero.cert .stamp { top: auto; bottom: -72px; right: 10px; background: rgba(247, 240, 218, .88); mix-blend-mode: normal; opacity: 1; }

@@ -73,7 +73,7 @@
     }
     // gentle vignette so snow and text stay readable
     const v = ctx.createLinearGradient(0, 0, 0, H);
-    v.addColorStop(0, "rgba(5,10,30,.18)"); v.addColorStop(1, "rgba(5,10,30,.32)");
+    v.addColorStop(0, "rgba(5,10,30,.02)"); v.addColorStop(1, "rgba(5,10,30,.08)");
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   }
 

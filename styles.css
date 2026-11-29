@@ -1184,7 +1184,7 @@ body:has(#menu:not([hidden])) .app {
     linear-gradient(180deg, #8a1230 0%, #4a0f33 38%, #131a4a 75%, #0b1033 100%);
   color: #fff;
 }
-body:has(#menu:not([hidden])) .appbar { background: rgba(60, 10, 34, 0.82); }
+
 body:has(#menu:not([hidden])) .wordmark { color: var(--gold); }
 body:has(#menu:not([hidden])) .next-daily, body:has(#menu:not([hidden])) .xmas-count { color: #ffe9c0; }
 body:has(#menu:not([hidden])) .xmas-count { background: rgba(255,255,255,.12); }
@@ -1282,11 +1282,80 @@ body:has(#menu:not([hidden])) .live-line { color: #ffe9c0; }
 }
 @media (max-width: 400px) { #menu .hero-sub { display: none; } #menu .hero-title { font-size: 24px; } }
 
-/* sky band for the Santa sleigh */
-#menu .hero-text { padding-top: 96px !important; }
 
 /* impasto paint texture under the prompt card, tinted so the dark text stays readable */
 .prompt-card {
   background-image: linear-gradient(rgba(251, 248, 242, 0.80), rgba(251, 248, 242, 0.80)), url("paint-tile.jpg");
   background-size: auto, 280px 280px;
 }
+
+/* =====================================================================
+   PAINTED WORLD PASS: impasto texture everywhere (tiles, page, hero, results, sheet)
+   ===================================================================== */
+/* page: one big painted field behind every screen (fixed pseudo-element = smooth on mobile) */
+html { background: #2a0c24 !important; }
+body { background: transparent !important; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(30, 6, 26, .12), rgba(8, 10, 40, .22)), url("page-bg.jpg") center / cover no-repeat, #2a0c24; }
+body:has(#menu:not([hidden])) .app { background: transparent; }
+body[data-screen="game"] .app { background: transparent; }
+.live-line, #menu .next-daily, .xmas-count { text-shadow: none; }
+#menu .live-line { width: fit-content; margin: 10px auto 10px; padding: 6px 14px; border-radius: 999px; background: rgba(20, 8, 30, .66); color: #ffe9c0; }
+body:has(#menu:not([hidden])) .xmas-count { background: rgba(20, 8, 30, .66); color: #ffe9c0; display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+body:has(#menu:not([hidden])) .site-foot { background: rgba(20, 8, 30, .62); border-radius: 16px; border-top: 0; margin-top: 18px; }
+
+/* hero: the painting is the star. Text sits on a small frosted cream panel. */
+#menu .hero { min-height: 420px; justify-content: space-between; }
+#menu .hero::before { inset: -8%; animation: paintDrift 26s ease-in-out infinite alternate; }
+@keyframes paintDrift { from { transform: scale(1.02) translate3d(-1.8%, 1%, 0); } to { transform: scale(1.12) translate3d(1.8%, -1.6%, 0); } }
+#menu .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 214, .55) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: soft-light;
+  animation: paintSweep 8s cubic-bezier(.4, 0, .2, 1) 1.2s infinite;
+}
+@keyframes paintSweep { 0%, 40% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { #menu .hero::before, #menu .hero::after { animation: none; } #menu .hero::after { display: none; } }
+#menu .hero-text { margin: 12px 12px 0; padding: 14px 16px 14px; border-radius: 18px; background: rgba(255, 250, 238, .74); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 6px 18px rgba(20, 8, 20, .22); color: var(--ink); }
+#menu .hero .eyebrow { color: #7d1428; opacity: 1; font-weight: 600; }
+#menu .hero-title { color: var(--ink); text-shadow: none; margin: 10px 0 6px; }
+#menu .hero-sub, #menu .hero-hint { color: #2b3430; text-shadow: none; }
+#menu .hero .hint-link, #menu .hero .hero-hint .hint-link { color: #8a1c30; }
+.demo { background: rgba(255, 250, 238, .74); border: 0; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 6px 18px rgba(20, 8, 20, .22); }
+.demo-q { color: var(--ink); }
+.demo-list li { background: rgba(28, 36, 33, .1); color: var(--ink); }
+.demo-list .gold { color: #2b1d00; }
+
+/* coloured painted tiles and buttons: deep textures (lum <= .2) under a colour wash so white labels stay >= 4.5:1 */
+.tile-daily { background: linear-gradient(rgba(176, 14, 42, .30), rgba(176, 14, 42, .30)), url("tx-cran-d.jpg") center / cover; }
+.tile-online { background: linear-gradient(rgba(10, 84, 42, .30), rgba(10, 84, 42, .30)), url("tx-pine-d.jpg") center / cover; }
+#btn-unlimited { background: linear-gradient(rgba(246, 205, 95, .42), rgba(246, 205, 95, .42)), url("tx-gold.jpg") center / cover; }
+#btn-archive { background: linear-gradient(rgba(24, 44, 150, .30), rgba(24, 44, 150, .30)), url("tx-night-d.jpg") center / cover; }
+#btn-stats { background: linear-gradient(rgba(10, 84, 42, .30), rgba(10, 84, 42, .30)), url("tx-pine-d.jpg") 20% 80% / 150% auto; }
+#btn-how { background: linear-gradient(rgba(176, 14, 42, .30), rgba(176, 14, 42, .30)), url("tx-cran-d.jpg") 80% 20% / 150% auto; }
+.tile-other, .cross-promo, .btn-other { background: linear-gradient(rgba(255, 252, 244, .55), rgba(255, 252, 244, .55)), url("tx-cream.jpg") center / cover !important; }
+.btn-primary, .btn-secondary { background: linear-gradient(rgba(10, 84, 42, .30), rgba(10, 84, 42, .30)), url("tx-pine-d.jpg") center / cover; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.pill-gold { background: linear-gradient(rgba(246, 205, 95, .4), rgba(246, 205, 95, .4)), url("tx-gold.jpg") center / cover; }
+.tile-daily .tile-text, .tile-online .tile-text, #btn-archive .tile-text, #btn-stats .tile-text, #btn-how .tile-text { text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.tile-ico, .tile-sm-ico { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.upsell, .supporter-card { background: linear-gradient(rgba(246, 205, 95, .42), rgba(246, 205, 95, .42)), url("tx-gold.jpg") center / cover; }
+.stile { background: linear-gradient(rgba(255, 252, 244, .6), rgba(255, 252, 244, .6)), url("tx-cream.jpg") center / cover; }
+
+/* prompt card: the white strokes show; text rides on a soft inner panel */
+.prompt-card { background-image: linear-gradient(rgba(251, 248, 242, 0.50), rgba(251, 248, 242, 0.50)), url("paint-tile.jpg"); background-size: auto, cover; }
+.prompt-card .prompt-text, .prompt-card .prompt-num { }
+.prompt-text { display: block; width: fit-content; max-width: 100%; padding: 6px 12px; margin-left: -6px; border-radius: 12px; background: rgba(255, 252, 245, .62); }
+
+/* run, results and menu sheet: painted backgrounds */
+.screen:not(#menu), .sheet-panel { position: relative; isolation: isolate; }
+#game.screen:not(#menu) { background: transparent; }
+body:has(#menu[hidden])::before { background: linear-gradient(rgba(10, 30, 21, .42), rgba(10, 30, 21, .56)), url("tx-pine.jpg") center / cover no-repeat, #0f2a1d; }
+body:has(#menu[hidden]) .appbar { background: rgba(10, 30, 21, .8); }
+#summary::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 560px; z-index: -1; border-radius: inherit; background: linear-gradient(rgba(10, 30, 21, .42), rgba(10, 30, 21, .5)), url("tx-pine.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+#summary.screen:not(#menu) { background: #0f2a1d; }
+#answer-form { background: linear-gradient(180deg, rgba(10, 30, 21, 0), rgba(10, 30, 21, .6) 40%); }
+.sheet-panel { background: #0f2a1d; }
+.sheet-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; z-index: -1; background: linear-gradient(rgba(10, 30, 21, .4), rgba(10, 30, 21, .5)), url("tx-cranberry.jpg") center / cover; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.timer-label, .sum-tomorrow, .answer-msg { text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
+.sum-total, .sum-rating, .sum-brand, .sum-max, .sum-miles, .sum-journey, .sum-head .eyebrow { text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+body:has(#menu:not([hidden])) .appbar { background: rgba(50, 8, 30, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body:has(#menu[hidden]) .wordmark { color: var(--gold); }
