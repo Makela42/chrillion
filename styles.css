@@ -1373,3 +1373,9 @@ body:has(#menu:not([hidden])) .wordmark, body:has(#menu[hidden]) .wordmark { col
 body:has(#menu:not([hidden])) .site-foot { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 body:has(#menu:not([hidden])) .site-foot button, body:has(#menu:not([hidden])) .site-foot a { color: #2a3550; }
 body:has(#menu:not([hidden])) #menu .live-line { color: #2a3550; }
+
+.mgp-thr { background: #14213d; border: 2px solid #ff6b3d; padding-top: 28px; }
+.mgp-thr .mgp-sky { background: repeating-linear-gradient(90deg, rgba(47,125,79,.35) 0 22px, rgba(47,125,79,.2) 22px 44px); }
+.mgp-thr .mgp-txt b { font-family: system-ui, sans-serif; font-weight: 800; font-size: 27px; letter-spacing: -.01em; color: #fff; }
+.mgp-thr .mgp-pitch { color: #e8eefc; }
+.mgp-thr .mgp-go { background: #ff6b3d; color: #14213d; box-shadow: 0 3px 0 #0b1226; }

@@ -1,4 +1,4 @@
-/* Gift Pass + All Games Pass UI. Shared by Merrillion (/), Trillion (/trillion/) and Drillion (/drillion/).
+/* Gift Pass + All Games Pass UI. Shared by Merrillion (/), Trillion, Drillion and Thrillion.
    The unlock tokens themselves are handled server-side (api/unlock.js, api/gift.js); game.js only
    reads the shared "allGamesToken" key. Nothing here touches scoring or prompts. */
 (function () {
@@ -6,7 +6,7 @@
   var GIFT_LINK = "https://buy.stripe.com/14A28t3Hx0Z4bGL7Hlg7e05";
   var ALL_LINK = "https://buy.stripe.com/fZuaEZ3HxbDIaCH1iXg7e06";
   var path = location.pathname;
-  var GAME = /\/trillion(\/|$)/.test(path) ? "trillion" : /\/drillion(\/|$)/.test(path) ? "drillion" : "merrillion";
+  var GAME = (/\/(trillion|drillion|thrillion)(\/|$)/.exec(path) || [0, "merrillion"])[1];
   var HOME = GAME === "merrillion" ? "/" : "/" + GAME + "/";
   var ROOT = "https://www.merrillion.site/";
   var ONLINE = /^https?:$/.test(location.protocol);
@@ -71,7 +71,7 @@
     if (GAME === "merrillion") {
       box.appendChild(opt("btn-gift", ICON.gift, IMG + "gift-pass.png", "Gift a Season Pass, $3.99", "Send a Merrillion Season Pass to a friend", function () { go(GIFT_LINK); }));
     }
-    box.appendChild(opt("btn-all", ICON.grid, IMG + "all-games-pass.png", "All Games Pass, $7.99", "Merrillion + Trillion + Drillion", function () { go(ALL_LINK); }));
+    box.appendChild(opt("btn-all", ICON.grid, IMG + "all-games-pass.png", "All Games Pass, $7.99", "Merrillion + Trillion + Drillion + Thrillion", function () { go(ALL_LINK); }));
     anchor.parentNode.insertBefore(box, anchor);
   }
 

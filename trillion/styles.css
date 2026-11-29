@@ -987,3 +987,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* compact hero label so the painting shows */
 .hero.cert .hero-text { max-width: 86%; margin-left: auto; margin-right: auto; padding: 10px 14px 12px !important; background: rgba(250, 247, 238, .62) !important; }
 .hero.cert .hero-text .hero-hint, .hero.cert .hero-text #hero-hint { display: none; }
+
+.mg-thr { color: #ffb08a; background: linear-gradient(135deg, #14213d, #1f3560); border: 2px solid #ff6b3d; } .more-games a.mg-card.mg-thr { color: #ffb08a; } .more-games .mg-thr p { color: #e8eefc; } .more-games .mg-thr b { color: #fff; }
+.mg-thr .mg-play span { color: #14213d; }

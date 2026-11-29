@@ -3,7 +3,7 @@ const crypto = require("crypto");
 
 // Values pasted into the Vercel dashboard or piped from a shell can carry an invisible byte-order mark
 // or stray whitespace, which breaks the Stripe Authorization header. Clean them once, before any use.
-for (const k of ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID", "UNLOCK_SECRET", "SITE_URL", "TRI_PAYMENT_LINK_ID", "DRI_PAYMENT_LINK_ID", "MOG_PAYMENT_LINK_ID", "GIFT_PAYMENT_LINK_ID", "ALL_PAYMENT_LINK_ID", "OWNER_CODE"]) {
+for (const k of ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID", "UNLOCK_SECRET", "SITE_URL", "TRI_PAYMENT_LINK_ID", "DRI_PAYMENT_LINK_ID", "THR_PAYMENT_LINK_ID", "MOG_PAYMENT_LINK_ID", "GIFT_PAYMENT_LINK_ID", "ALL_PAYMENT_LINK_ID", "OWNER_CODE"]) {
   if (typeof process.env[k] === "string") process.env[k] = process.env[k].replace(/^﻿+/, "").trim();
 }
 
@@ -55,21 +55,35 @@ module.exports = { sign, verify, stripe, siteUrl };
 // and Mogillion tokens are signed with a "mog:" prefix so a Merrillion pass can't unlock Mogillion (or the reverse).
 function gameOf(req) {
   const g = (req.query && req.query.game) || (req.body && req.body.game);
-  return g === "mogillion" || g === "trillion" || g === "drillion" ? g : "merrillion";
+  return g === "mogillion" || g === "trillion" || g === "drillion" || g === "thrillion" ? g : "merrillion";
 }
-function scopeId(game, id) { return game === "all" ? "all:" + id : game === "mogillion" ? "mog:" + id : game === "trillion" ? "tri:" + id : game === "drillion" ? "dri:" + id : String(id); }
-function tokenGame(token) { const t = String(token); return t.startsWith("all:") ? "all" : t.startsWith("mog:") ? "mogillion" : t.startsWith("tri:") ? "trillion" : t.startsWith("dri:") ? "drillion" : "merrillion"; }
+function scopeId(game, id) { return game === "all" ? "all:" + id : game === "mogillion" ? "mog:" + id : game === "trillion" ? "tri:" + id : game === "drillion" ? "dri:" + id : game === "thrillion" ? "thr:" + id : String(id); }
+function tokenGame(token) { const t = String(token); return t.startsWith("all:") ? "all" : t.startsWith("mog:") ? "mogillion" : t.startsWith("tri:") ? "trillion" : t.startsWith("dri:") ? "drillion" : t.startsWith("thr:") ? "thrillion" : "merrillion"; }
+// Thrillion pass link (shown on the site as the Stripe Payment Link below). THR_PAYMENT_LINK_ID wins when set;
+// otherwise the id is resolved once by matching this URL in the payment_links list, like the gift / all links.
+const THR_URL = "https://buy.stripe.com/5kQ7sN3HxazEdOTe5Jg7e07";
+let thrLinkId = null;
+async function thrLink() {
+  if (process.env.THR_PAYMENT_LINK_ID) return process.env.THR_PAYMENT_LINK_ID;
+  if (thrLinkId) return thrLinkId;
+  const list = await stripe("payment_links?limit=100");
+  for (const l of list.data || []) if (l.url === THR_URL) { thrLinkId = l.id; break; }
+  return thrLinkId || "";
+}
 function sessionGame(s) {
   const mog = process.env.MOG_PAYMENT_LINK_ID, tri = process.env.TRI_PAYMENT_LINK_ID, dri = process.env.DRI_PAYMENT_LINK_ID;
   if (mog && s && s.payment_link === mog) return "mogillion";
   if (tri && s && s.payment_link === tri) return "trillion";
   if (dri && s && s.payment_link === dri) return "drillion";
+  const thr = process.env.THR_PAYMENT_LINK_ID || thrLinkId;
+  if (thr && s && s.payment_link === thr) return "thrillion";
   return "merrillion";
 }
 module.exports.gameOf = gameOf;
 module.exports.scopeId = scopeId;
 module.exports.tokenGame = tokenGame;
 module.exports.sessionGame = sessionGame;
+module.exports.thrLink = thrLink;
 
 // Gift and All Games Pass links. Ids come from GIFT_PAYMENT_LINK_ID / ALL_PAYMENT_LINK_ID when set;
 // otherwise they are resolved once by matching the public payment link URLs, then cached in module scope.
