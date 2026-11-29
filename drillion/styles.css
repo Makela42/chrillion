@@ -1052,3 +1052,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .mkt-status, .next-daily, .career, .site-foot { background: rgba(252, 251, 245, .78); border-radius: 999px; }
 .site-foot { border-radius: 16px; }
 .timer-label, .answer-msg, .sum-tomorrow { background: rgba(252, 251, 245, .72); border-radius: 999px; padding-left: 10px; padding-right: 10px; width: fit-content; margin-left: auto; }
+
+/* compact hero label so the painting shows */
+.hero.cert .hero-text { max-width: 86%; margin-left: auto; margin-right: auto; padding: 10px 14px 12px !important; background: rgba(250, 247, 238, .62) !important; }
+.hero.cert .hero-text .hero-hint, .hero.cert .hero-text #hero-hint { display: none; }

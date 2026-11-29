@@ -983,3 +983,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .sum-total, .sum-rating, .sum-brand, .sum-max, .sum-miles, .sum-journey, .sum-tomorrow, .answer-msg, .timer-label { text-shadow: 0 1px 4px rgba(0, 0, 0, .75); }
 .mkt-status, .next-daily { background: rgba(3, 22, 16, .6); border-radius: 999px; }
 .hero.cert .stamp { top: auto; bottom: -72px; right: 10px; background: rgba(247, 240, 218, .88); mix-blend-mode: normal; opacity: 1; }
+
+/* compact hero label so the painting shows */
+.hero.cert .hero-text { max-width: 86%; margin-left: auto; margin-right: auto; padding: 10px 14px 12px !important; background: rgba(250, 247, 238, .62) !important; }
+.hero.cert .hero-text .hero-hint, .hero.cert .hero-text #hero-hint { display: none; }

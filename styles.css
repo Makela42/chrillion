@@ -1293,9 +1293,9 @@ body:has(#menu:not([hidden])) .live-line { color: #ffe9c0; }
    PAINTED WORLD PASS: impasto texture everywhere (tiles, page, hero, results, sheet)
    ===================================================================== */
 /* page: one big painted field behind every screen (fixed pseudo-element = smooth on mobile) */
-html { background: #2a0c24 !important; }
+html { background: #e9eef5 !important; }
 body { background: transparent !important; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(30, 6, 26, .12), rgba(8, 10, 40, .22)), url("page-bg.jpg") center / cover no-repeat, #2a0c24; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(255, 255, 255, .05), rgba(180, 200, 230, .12)), url("page-bg.jpg") center / cover no-repeat, #e9eef5; }
 body:has(#menu:not([hidden])) .app { background: transparent; }
 body[data-screen="game"] .app { background: transparent; }
 .live-line, #menu .next-daily, .xmas-count { text-shadow: none; }
@@ -1365,3 +1365,11 @@ body:has(#menu[hidden]) .wordmark { color: var(--gold); }
 #menu .hero-title { font-size: clamp(24px, 7vw, 30px); margin: 8px 0 4px; }
 #menu .hero-sub { font-size: 13px; margin: 0; }
 #menu .twist { color: #7d1428; background: none; border: 0; padding: 0; margin: 6px 0 0; }
+
+/* WINTER PAGE: light painted background, so on-page chrome gets dark text on frosted pills */
+body:has(#menu:not([hidden])) .appbar, body:has(#menu[hidden]) .appbar { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(60, 80, 120, .14); }
+body:has(#menu:not([hidden])) .wordmark, body:has(#menu[hidden]) .wordmark { color: #1f2a44; }
+#menu .live-line, body:has(#menu:not([hidden])) .xmas-count { background: rgba(255, 255, 255, .8); color: #2a3550; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body:has(#menu:not([hidden])) .site-foot { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body:has(#menu:not([hidden])) .site-foot button, body:has(#menu:not([hidden])) .site-foot a { color: #2a3550; }
+body:has(#menu:not([hidden])) #menu .live-line { color: #2a3550; }
