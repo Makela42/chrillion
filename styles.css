@@ -1359,3 +1359,9 @@ body:has(#menu[hidden]) .appbar { background: rgba(10, 30, 21, .8); }
 .sum-total, .sum-rating, .sum-brand, .sum-max, .sum-miles, .sum-journey, .sum-head .eyebrow { text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
 body:has(#menu:not([hidden])) .appbar { background: rgba(50, 8, 30, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 body:has(#menu[hidden]) .wordmark { color: var(--gold); }
+
+/* compact hero label so the painting shows */
+#menu .hero-text { display: inline-block; width: auto; max-width: calc(100% - 24px); padding: 10px 14px 11px; background: rgba(255, 250, 238, .6); }
+#menu .hero-title { font-size: clamp(24px, 7vw, 30px); margin: 8px 0 4px; }
+#menu .hero-sub { font-size: 13px; margin: 0; }
+#menu .twist { color: #7d1428; background: none; border: 0; padding: 0; margin: 6px 0 0; }
