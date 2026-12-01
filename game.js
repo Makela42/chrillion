@@ -297,6 +297,9 @@
     const out = [], seen = new Set();
     pickCycle(core, (day - 1) * nCore, nCore, 0xc4115, seen, out);
     pickCycle(other, (day - 1) * nOther, nOther, 0x5eed1, seen, out);
+    // Trending layer (trends.js): swaps in what people are talking about that week. Only days listed there change.
+    const trend = ((window.MERRILLION_TRENDS || {})[day] || []).map((id) => PROMPTS.find((p) => p.id === id)).filter((p) => p && !seen.has(p.id));
+    if (trend.length) out.splice(Math.max(0, out.length - trend.length), trend.length, ...trend);
     return shuffledIdx(out.length, mulberry32(0xabc + day * 31)).map((i) => out[i]);   // mix the order
   }
 
@@ -711,7 +714,7 @@
     const p = state.prompts[state.i];
     state.answered = false;
     state.lastSec = null;
-    $("#prompt-num").textContent = `Prompt ${state.i + 1} of ${state.prompts.length}`;
+    $("#prompt-num").textContent = `Prompt ${state.i + 1} of ${state.prompts.length}${/^tr-/.test(p.id) ? " · Trending" : ""}`;
     // Words drop in one by one.
     $("#prompt-text").innerHTML = p.text.split(" ").map((w, i) => `<span class="pw" style="--i:${i}">${esc(w)}</span>`).join(" ");
     const card = $(".prompt-card");
